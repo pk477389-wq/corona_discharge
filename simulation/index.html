@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corona Discharge Visualization on Overhead Transmission Line Conductors — Virtual Labs</title>
+  <link rel="stylesheet" href="css/portal.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <!-- Top Virtual Labs Header -->
+  <header class="vl-header">
+    <button type="button" id="menuToggle" class="vl-hamburger" aria-label="Toggle navigation menu" aria-expanded="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <a href="#aim" class="vl-brand" data-tab="aim">
+      <!-- Virtual Labs style SVG emblem -->
+      <svg class="vl-logo-svg" viewBox="0 0 210 56" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Virtual Labs">
+        <!-- Monitor outline -->
+        <rect x="4" y="4" width="54" height="38" rx="6" fill="#ffffff" stroke="#8dc63f" stroke-width="2.8"/>
+        <path d="M22 44 L40 44 L43 49 L19 49 Z" fill="#8dc63f"/>
+        <!-- Conical flask inside monitor -->
+        <path d="M26 10 L36 10 L36 19 L46 35 C47 37 45.5 39 43 39 L19 39 C16.5 39 15 37 16 35 L26 19 Z" fill="#8dc63f"/>
+        <!-- Gears inside flask -->
+        <circle cx="29" cy="30" r="4.5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="2.5 1.5"/>
+        <circle cx="29" cy="30" r="1.6" fill="#ffffff"/>
+        <circle cx="36" cy="24" r="3" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="2 1.2"/>
+        <!-- Wordmark -->
+        <text x="68" y="25" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="500" fill="#2c7bb6">Virtual</text>
+        <text x="68" y="44" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="300" fill="#8dc63f">Labs</text>
+        <!-- Subtitle -->
+        <text x="6" y="55" font-family="Segoe UI, Arial, sans-serif" font-size="7.2" fill="#4b5563">An MoE Govt of India Initiative</text>
+      </svg>
+    </a>
+  </header>
+
+  <!-- Orange Divider Bar -->
+  <div class="vl-orange-bar"></div>
+
+  <!-- Breadcrumb Bar -->
+  <nav class="vl-breadcrumb" aria-label="Breadcrumb">
+    <a href="#aim" data-tab="aim">Electrical Engineering</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <a href="#aim" data-tab="aim">High Voltage Engineering</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <a href="#simulation" data-tab="simulation">Experiments</a>
+  </nav>
+
+  <!-- Main Workspace Layout -->
+  <div class="vl-layout">
+    <!-- Left Sidebar -->
+    <aside id="vlSidebar" class="vl-sidebar" aria-label="Experiment sections">
+      <ul class="vl-nav-list">
+        <li><a href="#aim" class="vl-nav-link active" data-tab="aim">Aim</a></li>
+        <li><a href="#theory" class="vl-nav-link" data-tab="theory">Theory</a></li>
+        <li><a href="#pretest" class="vl-nav-link" data-tab="pretest">Pretest</a></li>
+        <li><a href="#procedure" class="vl-nav-link" data-tab="procedure">Procedure</a></li>
+        <li><a href="#simulation" class="vl-nav-link" data-tab="simulation">Simulation</a></li>
+        <li><a href="#posttest" class="vl-nav-link" data-tab="posttest">Posttest</a></li>
+        <li><a href="#references" class="vl-nav-link" data-tab="references">References</a></li>
+        <li><a href="#feedback" class="vl-nav-link" data-tab="feedback">Feedback</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Experiment Content -->
+    <main class="vl-main">
+      <h1 class="vl-exp-title">Corona Discharge Visualization on Overhead Transmission Line Conductors</h1>
+      <hr class="vl-title-rule">
+
+      <!-- AIM SECTION -->
+      <section id="tab-aim" class="vl-tab-panel active">
+        <p class="lead-text">
+          To study, simulate, and visualize <strong>Corona Discharge</strong> around overhead high-voltage transmission line conductors, and to analyze the effect of applied voltage, conductor radius, spacing, and atmospheric conditions on disruptive critical voltage, visual critical voltage, and corona power loss.
+        </p>
+
+        <h2 class="sec-heading">Objectives</h2>
+        <ol class="vl-list">
+          <li>To understand the physical mechanism of air ionization and corona discharge around high-voltage conductors.</li>
+          <li>To distinguish between <strong>Disruptive Critical Voltage (V<sub>d</sub>)</strong> and <strong>Visual Critical Voltage (V<sub>v</sub>)</strong>.</li>
+          <li>To visualize the luminous violet-blue corona glow, streamer filaments, and radial ion drift under varying voltage levels.</li>
+          <li>To investigate how conductor radius, spacing, surface irregularity, and weather conditions affect corona onset and corona power loss.</li>
+          <li>To record experimental observations and verify Peek's empirical corona power loss relationship.</li>
+        </ol>
+
+        <div class="quick-cta">
+          <button type="button" class="cta-btn" data-goto="simulation">Launch Interactive Simulation &rarr;</button>
+          <button type="button" class="cta-btn secondary" data-goto="theory">Read Theory First</button>
+        </div>
+      </section>
+
+      <!-- THEORY SECTION -->
+      <section id="tab-theory" class="vl-tab-panel">
+        <h2 class="sec-heading">1. Introduction</h2>
+        <p>
+          <strong>Corona discharge</strong> is an electrical phenomenon associated with the partial breakdown (ionization) of the air surrounding an overhead high-voltage transmission line conductor. When the localized electric field intensity at the conductor surface exceeds the dielectric breakdown strength of air (approximately <strong>30 kV/cm peak</strong> or <strong>21.2 kV/cm rms</strong> at normal temperature and pressure), surrounding air molecules ionize, producing a faint violet-blue luminous glow, audible hissing noise, ozone (O<sub>3</sub>) formation, and continuous power loss.
+        </p>
+
+        <h2 class="sec-heading">2. Mechanism of Air Ionization</h2>
+        <p>
+          Free electrons naturally present in the atmosphere are accelerated by the intense radial electric field near the conductor surface. When their kinetic energy exceeds the ionization energy of nitrogen and oxygen molecules, collisions knock out additional electrons, initiating a cumulative <strong>electron avalanche</strong>. Photon emission during recombination produces the characteristic violet-blue glow.
+        </p>
+
+        <!-- Illustrative Corona Zones SVG -->
+        <div class="theory-diagram">
+          <svg viewBox="0 0 680 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Corona onset stages diagram">
+            <rect x="0" y="0" width="680" height="175" rx="8" fill="#0b1628"/>
+            <!-- Stage 1 -->
+            <g transform="translate(115,82)">
+              <circle r="18" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
+              <text y="48" text-anchor="middle" fill="#22c55e" font-size="12" font-weight="600">V &lt; Vd (No Corona)</text>
+              <text y="65" text-anchor="middle" fill="#cbd5e1" font-size="11">Emax &lt; Ecrit (No ionization)</text>
+            </g>
+            <!-- Stage 2 -->
+            <g transform="translate(340,82)">
+              <circle r="30" fill="rgba(56,189,248,0.22)"/>
+              <circle r="18" fill="#cbd5e1" stroke="#38bdf8" stroke-width="2"/>
+              <text y="48" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="600">Vd &le; V &lt; Vv (Onset)</text>
+              <text y="65" text-anchor="middle" fill="#cbd5e1" font-size="11">Local ionization &amp; ion drift</text>
+            </g>
+            <!-- Stage 3 -->
+            <g transform="translate(565,82)">
+              <circle r="44" fill="rgba(124,58,237,0.32)"/>
+              <circle r="29" fill="rgba(147,197,253,0.45)"/>
+              <circle r="18" fill="#e2e8f0" stroke="#a855f7" stroke-width="2.5"/>
+              <line x1="18" y1="-4" x2="40" y2="-16" stroke="#c4b5fd" stroke-width="1.5"/>
+              <line x1="-17" y1="6" x2="-41" y2="18" stroke="#c4b5fd" stroke-width="1.5"/>
+              <line x1="6" y1="18" x2="18" y2="39" stroke="#c4b5fd" stroke-width="1.5"/>
+              <text y="58" text-anchor="middle" fill="#c084fc" font-size="12" font-weight="600">V &ge; Vv (Visible Glow)</text>
+              <text y="75" text-anchor="middle" fill="#cbd5e1" font-size="11">Violet sheath &amp; streamers</text>
+            </g>
+          </svg>
+        </div>
+
+        <h2 class="sec-heading">3. Mathematical Formulations (Peek's Law)</h2>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <h4>Surface Electric Field Gradient</h4>
+            <div class="formula-box">E<sub>max</sub> = V<sub>ph</sub> / [ r &middot; ln(D / r) ] &nbsp; (kV/cm rms)</div>
+            <p class="formula-note">Where V<sub>ph</sub> = V<sub>L</sub> / &radic;3, r is conductor radius (cm), and D is spacing (cm).</p>
+          </div>
+          <div class="formula-card">
+            <h4>Disruptive Critical Voltage (V<sub>d</sub>)</h4>
+            <div class="formula-box">V<sub>d,ph</sub> = m<sub>0</sub> &middot; g<sub>0</sub> &middot; &delta; &middot; r &middot; ln(D / r)</div>
+            <p class="formula-note">g<sub>0</sub> = 21.2 kV/cm (rms), &delta; = 3.92 b / (273 + t), m<sub>0</sub> = surface irregularity factor.</p>
+          </div>
+          <div class="formula-card">
+            <h4>Visual Critical Voltage (V<sub>v</sub>)</h4>
+            <div class="formula-box">V<sub>v,ph</sub> = m<sub>v</sub> &middot; g<sub>0</sub> &middot; &delta; &middot; r &middot; [1 + 0.301 / &radic;(&delta;r)] &middot; ln(D / r)</div>
+            <p class="formula-note">Ionization must extend over a finite radial distance before a visible glow forms.</p>
+          </div>
+          <div class="formula-card">
+            <h4>Corona Power Loss (Peek's Formula)</h4>
+            <div class="formula-box">P = (242.2 / &delta;) &middot; (f + 25) &middot; &radic;(r / D) &middot; (V<sub>ph</sub> &minus; V<sub>d,ph</sub>)<sup>2</sup> &times; 10<sup>&minus;5</sup></div>
+            <p class="formula-note">Expressed in kW/km per phase for V<sub>ph</sub> &gt; V<sub>d,ph</sub> (f = 50 Hz).</p>
+          </div>
+        </div>
+
+        <h2 class="sec-heading">4. Effects &amp; Factors Affecting Corona</h2>
+        <div class="two-col">
+          <div>
+            <h3>Effects of Corona</h3>
+            <ul class="vl-list">
+              <li><strong>Power Loss:</strong> Continuous energy dissipation reducing line efficiency.</li>
+              <li><strong>Audible Noise:</strong> Hissing and crackling sound, especially in wet weather.</li>
+              <li><strong>Visible Glow:</strong> Violet-blue luminous envelope around conductors.</li>
+              <li><strong>Ozone Formation:</strong> Generation of O<sub>3</sub> gas causing corrosion of fittings.</li>
+              <li><strong>Radio Interference:</strong> Electromagnetic noise affecting nearby communication.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Factors Affecting Corona</h3>
+            <ul class="vl-list">
+              <li><strong>Applied Voltage:</strong> Loss rises quadratically once V<sub>ph</sub> &gt; V<sub>d,ph</sub>.</li>
+              <li><strong>Conductor Radius:</strong> Larger radius or bundled conductors raise V<sub>d</sub>.</li>
+              <li><strong>Conductor Spacing:</strong> Larger D lowers surface electric stress.</li>
+              <li><strong>Surface Condition:</strong> Dust, scratches, or raindrops lower m<sub>0</sub>.</li>
+              <li><strong>Atmospheric State:</strong> Rain, fog, low pressure, and high temperature lower V<sub>d</sub>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRETEST SECTION -->
+      <section id="tab-pretest" class="vl-tab-panel">
+        <p class="lead-text">Answer the following questions to check your prerequisite knowledge before performing the simulation.</p>
+        <div id="pretest-container" class="quiz-container"></div>
+      </section>
+
+      <!-- PROCEDURE SECTION -->
+      <section id="tab-procedure" class="vl-tab-panel">
+        <h2 class="sec-heading">Step-by-Step Procedure</h2>
+        <ol class="vl-list procedure-steps">
+          <li>Open the <strong>Simulation</strong> tab from the left sidebar to launch the Corona Discharge Visualization workbench.</li>
+          <li>Observe the initial 3-phase overhead transmission line suspended between two lattice insulator towers at default settings (<em>r = 1.2 cm</em>, <em>D = 4.0 m</em>, <em>Fair Weather</em>).</li>
+          <li>Note the computed <strong>Disruptive Critical Voltage (V<sub>d</sub>)</strong> and <strong>Visual Critical Voltage (V<sub>v</sub>)</strong> in the telemetry panel.</li>
+          <li>Slowly vary the <strong>Applied Line Voltage (V<sub>L</sub>)</strong> slider from <strong>50 kV</strong> to <strong>765 kV</strong> (or use the standard voltage presets: 132 kV, 220 kV, 400 kV, 765 kV):
+            <ul>
+              <li>For <strong>V<sub>L</sub> &lt; V<sub>d</sub></strong>: Confirm zero corona glow and zero power loss.</li>
+              <li>For <strong>V<sub>d</sub> &le; V<sub>L</sub> &lt; V<sub>v</sub></strong>: Observe ionization onset and radial ion particle drift.</li>
+              <li>For <strong>V<sub>L</sub> &ge; V<sub>v</sub></strong>: Observe the luminous violet-blue corona sheath and branching brush streamers.</li>
+            </ul>
+          </li>
+          <li>Switch between <strong>Overhead Span View</strong> and <strong>Cross-Section Field View</strong> to inspect radial equipotential rings and surface field concentration.</li>
+          <li>Vary <strong>Conductor Radius (r)</strong> and <strong>Conductor Spacing (D)</strong> to verify how larger radii raise V<sub>d</sub> and reduce corona power loss.</li>
+          <li>Change the <strong>Atmospheric Condition</strong> (Fair Weather, Humid/Foggy, Heavy Rain, High Altitude) and observe the drop in V<sub>d</sub> and increase in corona severity.</li>
+          <li>Click <strong>+ Record Reading</strong> at multiple voltage levels to populate the <strong>Observation Table</strong> and verify the quadratic rise in Peek's Power Loss curve.</li>
+          <li>Complete the <strong>Posttest</strong> tab to assess your understanding.</li>
+        </ol>
+      </section>
+
+      <!-- SIMULATION SECTION (Directly Integrated) -->
+      <section id="tab-simulation" class="vl-tab-panel">
+        <div class="sim-header-bar">
+          <span>Interactive Lab Workbench — Corona Discharge on Overhead Transmission Lines</span>
+          <button type="button" id="fullscreenSimBtn" class="open-new-link" style="background:none;border:none;cursor:pointer;font:inherit;color:#2c7bb6;font-weight:600;">Fullscreen &nearr;</button>
+        </div>
+
+        <div class="sim-wrapper">
+          <!-- Top Toolbar -->
+          <div class="sim-toolbar">
+            <div class="toolbar-left">
+              <div class="view-switch" role="group" aria-label="Visualization mode">
+                <button type="button" class="view-btn active" data-view="span">Overhead Span View</button>
+                <button type="button" class="view-btn" data-view="cross">Cross-Section Field View</button>
+              </div>
+              <label class="toggle-chip">
+                <input type="checkbox" id="toggleFields" checked>
+                <span>Field Lines</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="toggleIons" checked>
+                <span>Ion Particles</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="toggleLabels" checked>
+                <span>Annotations</span>
+              </label>
+            </div>
+
+            <div class="toolbar-right">
+              <button type="button" id="audioBtn" class="btn btn-outline" title="Toggle synthesized 50 Hz corona hissing audio">
+                &#128264; Audio: Off
+              </button>
+              <button type="button" id="playPauseBtn" class="btn btn-primary">Pause</button>
+              <button type="button" id="resetBtn" class="btn btn-secondary">Reset</button>
+              <button type="button" id="recordBtn" class="btn btn-accent">+ Record Reading</button>
+            </div>
+          </div>
+
+          <!-- Main Simulation Row -->
+          <div class="sim-main-grid">
+            <!-- Left: Canvas Stage -->
+            <div class="canvas-card">
+              <div class="canvas-stage">
+                <canvas id="coronaCanvas"></canvas>
+                <div id="statusBadge" class="status-badge badge-visible">
+                  <span class="dot"></span>
+                  <span id="statusText">Visible Corona Glow (V &gt; Vv)</span>
+                </div>
+                <div class="canvas-legend" id="canvasLegend">
+                  <span class="legend-item"><i class="swatch conductor"></i> ACSR Conductor</span>
+                  <span class="legend-item"><i class="swatch corona"></i> Ionized Corona Sheath</span>
+                  <span class="legend-item"><i class="swatch streamer"></i> Brush Streamers</span>
+                </div>
+              </div>
+
+              <!-- Live Telemetry Strip below canvas -->
+              <div class="telemetry-grid">
+                <div class="tele-card">
+                  <span class="tele-label">Phase Voltage (V<sub>ph</sub>)</span>
+                  <strong class="tele-value" id="valVph">190.5 kV</strong>
+                </div>
+                <div class="tele-card">
+                  <span class="tele-label">Disruptive Voltage (V<sub>d</sub>)</span>
+                  <strong class="tele-value" id="valVd">235.5 kV</strong>
+                </div>
+                <div class="tele-card">
+                  <span class="tele-label">Visual Critical (V<sub>v</sub>)</span>
+                  <strong class="tele-value" id="valVv">310.0 kV</strong>
+                </div>
+                <div class="tele-card">
+                  <span class="tele-label">Surface Field (E<sub>max</sub>)</span>
+                  <strong class="tele-value" id="valEmax">27.3 kV/cm</strong>
+                </div>
+                <div class="tele-card highlight">
+                  <span class="tele-label">Corona Loss / Phase</span>
+                  <strong class="tele-value" id="valLossPhase">14.28 kW/km</strong>
+                </div>
+                <div class="tele-card highlight">
+                  <span class="tele-label">Total 3-Phase Loss</span>
+                  <strong class="tele-value" id="valLossTotal">42.84 kW/km</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Parameter Controls -->
+            <aside class="controls-card">
+              <h3 class="panel-heading">System Parameters</h3>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <label for="voltageSlider">Applied Line Voltage (V<sub>L</sub>)</label>
+                  <span class="control-readout" id="voltageReadout">330 kV</span>
+                </div>
+                <input type="range" id="voltageSlider" min="50" max="765" step="5" value="330">
+                <div class="preset-row">
+                  <button type="button" class="preset-btn" data-voltage="132">132 kV</button>
+                  <button type="button" class="preset-btn" data-voltage="220">220 kV</button>
+                  <button type="button" class="preset-btn" data-voltage="400">400 kV</button>
+                  <button type="button" class="preset-btn" data-voltage="765">765 kV</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <label for="radiusSlider">Conductor Radius (r)</label>
+                  <span class="control-readout" id="radiusReadout">1.2 cm</span>
+                </div>
+                <input type="range" id="radiusSlider" min="0.6" max="3.0" step="0.1" value="1.2">
+                <div class="range-hints"><span>0.6 cm (Thin)</span><span>3.0 cm (Bundled Eq.)</span></div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <label for="spacingSlider">Conductor Spacing (D)</label>
+                  <span class="control-readout" id="spacingReadout">4.0 m</span>
+                </div>
+                <input type="range" id="spacingSlider" min="2.0" max="10.0" step="0.2" value="4.0">
+                <div class="range-hints"><span>2.0 m</span><span>10.0 m</span></div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <label for="weatherSelect">Atmospheric Condition</label>
+                  <span class="control-readout small" id="deltaReadout">&delta; = 1.00</span>
+                </div>
+                <select id="weatherSelect">
+                  <option value="fair">Fair Weather (25&deg;C, 76 cmHg, m&#8320;=0.92)</option>
+                  <option value="humid">Humid / Foggy (20&deg;C, 75 cmHg, m&#8320;=0.82)</option>
+                  <option value="rain">Heavy Rain / Storm (18&deg;C, 74 cmHg, m&#8320;=0.72)</option>
+                  <option value="altitude">High Altitude (15&deg;C, 60 cmHg, m&#8320;=0.90)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <label for="surfaceSlider">Surface Factor (m<sub>0</sub>)</label>
+                  <span class="control-readout" id="surfaceReadout">0.92</span>
+                </div>
+                <input type="range" id="surfaceSlider" min="0.65" max="1.00" step="0.01" value="0.92">
+                <div class="range-hints"><span>0.65 (Rough/Wet)</span><span>1.00 (Polished)</span></div>
+              </div>
+
+              <!-- Stress Meter -->
+              <div class="stress-box">
+                <div class="stress-header">
+                  <span>Dielectric Stress Ratio (E<sub>max</sub> / E<sub>crit</sub>)</span>
+                  <strong id="stressRatioText">1.40&times;</strong>
+                </div>
+                <div class="stress-track">
+                  <div class="stress-fill" id="stressFill"></div>
+                  <div class="stress-threshold" title="Breakdown threshold (1.0x)"></div>
+                </div>
+                <p class="stress-desc" id="coronaSummary">
+                  Visible violet-blue corona sheath, audible hissing, and ozone generation active.
+                </p>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Bottom Analytics Row: Chart + Observation Table -->
+          <div class="analytics-grid">
+            <div class="analytics-card">
+              <div class="card-head">
+                <h3>Corona Power Loss vs. Applied Voltage (Peek's Curve)</h3>
+                <span class="sub-note">f = 50 Hz</span>
+              </div>
+              <canvas id="chartCanvas"></canvas>
+            </div>
+
+            <div class="analytics-card">
+              <div class="card-head">
+                <h3>Observation Table</h3>
+                <div class="table-actions">
+                  <button type="button" id="exportCsvBtn" class="btn-xs">Export CSV</button>
+                  <button type="button" id="clearTableBtn" class="btn-xs danger">Clear</button>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table id="obsTable">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>V<sub>L</sub> (kV)</th>
+                      <th>r (cm)</th>
+                      <th>D (m)</th>
+                      <th>Weather</th>
+                      <th>V<sub>d</sub> (kV)</th>
+                      <th>V<sub>v</sub> (kV)</th>
+                      <th>E<sub>max</sub></th>
+                      <th>Loss/ph</th>
+                    </tr>
+                  </thead>
+                  <tbody id="obsBody">
+                    <tr class="empty-row">
+                      <td colspan="9">Click <strong>+ Record Reading</strong> to log observations during your experiment.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- POSTTEST SECTION -->
+      <section id="tab-posttest" class="vl-tab-panel">
+        <p class="lead-text">Evaluate your understanding after completing the Corona Discharge simulation.</p>
+        <div id="posttest-container" class="quiz-container"></div>
+      </section>
+
+      <!-- REFERENCES SECTION -->
+      <section id="tab-references" class="vl-tab-panel">
+        <h2 class="sec-heading">Textbooks &amp; Standards</h2>
+        <ol class="vl-list">
+          <li><strong>C. L. Wadhwa</strong>, <em>Electrical Power Systems</em>, 7th Edition, New Age International Publishers, New Delhi.</li>
+          <li><strong>M. S. Naidu &amp; V. Kamaraju</strong>, <em>High Voltage Engineering</em>, 5th Edition, McGraw Hill Education.</li>
+          <li><strong>F. W. Peek Jr.</strong>, <em>Dielectric Phenomena in High Voltage Engineering</em>, McGraw-Hill Book Company, New York.</li>
+          <li><strong>V. K. Mehta &amp; Rohit Mehta</strong>, <em>Principles of Power System</em>, S. Chand &amp; Company Ltd.</li>
+          <li><strong>E. Kuffel, W. S. Zaengl &amp; J. Kuffel</strong>, <em>High Voltage Engineering: Fundamentals</em>, 2nd Edition, Newnes / Elsevier.</li>
+          <li><strong>IEEE Std 539-2020</strong>, <em>IEEE Standard Definitions of Terms Relating to Corona and Field Effects of Overhead Power Lines</em>.</li>
+          <li><strong>NPTEL Course</strong>: <em>High Voltage Engineering</em> — Department of Electrical Engineering, IIT Kanpur / IIT Madras.</li>
+        </ol>
+      </section>
+
+      <!-- FEEDBACK SECTION -->
+      <section id="tab-feedback" class="vl-tab-panel">
+        <h2 class="sec-heading">Experiment Feedback</h2>
+        <p class="lead-text">Please share your feedback on this Virtual Labs experiment to help us improve the learning experience.</p>
+        <form id="feedbackForm" class="feedback-form">
+          <div class="form-row">
+            <label for="fbName">Name</label>
+            <input type="text" id="fbName" placeholder="Enter your name" required>
+          </div>
+          <div class="form-row">
+            <label for="fbEmail">Email / Roll No.</label>
+            <input type="text" id="fbEmail" placeholder="student@institute.edu" required>
+          </div>
+          <div class="form-row">
+            <label for="fbRating">How clear and helpful was the Corona Simulation?</label>
+            <select id="fbRating">
+              <option value="5">5 - Excellent</option>
+              <option value="4">4 - Very Good</option>
+              <option value="3">3 - Good</option>
+              <option value="2">2 - Fair</option>
+              <option value="1">1 - Needs Improvement</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="fbComments">Comments / Suggestions</label>
+            <textarea id="fbComments" rows="4" placeholder="Write your observations or suggestions..."></textarea>
+          </div>
+          <button type="submit" class="cta-btn">Submit Feedback</button>
+          <p id="feedbackThanks" class="feedback-thanks" hidden>Thank you! Your feedback has been recorded locally.</p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/portal.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

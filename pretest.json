@@ -1,0 +1,59 @@
+{
+  "questions": [
+    {
+      "question": "What physical phenomenon is primarily responsible for corona discharge around a high-voltage transmission conductor?",
+      "answers": {
+        "a": "Magnetic hysteresis in the conductor core",
+        "b": "Ionization of the surrounding air due to high electric field intensity",
+        "c": "Joule heating from excessive load current",
+        "d": "Mechanical vibration of transmission towers"
+      },
+      "correctAnswer": "b",
+      "explanation": "Corona occurs when the electric field gradient near the conductor exceeds the dielectric breakdown strength of air, causing air ionization."
+    },
+    {
+      "question": "At normal temperature and pressure (25°C, 76 cm Hg), what is the approximate rms disruptive critical electric field strength of air (g₀)?",
+      "answers": {
+        "a": "5.5 kV/cm",
+        "b": "10.0 kV/cm",
+        "c": "21.2 kV/cm",
+        "d": "50.0 kV/cm"
+      },
+      "correctAnswer": "c",
+      "explanation": "The peak breakdown strength of air at NTP is ~30 kV/cm, which corresponds to 30 / √2 ≈ 21.2 kV/cm rms."
+    },
+    {
+      "question": "Which color is characteristically observed in a visible corona glow in air?",
+      "answers": {
+        "a": "Bright yellow-orange",
+        "b": "Violet-blue",
+        "c": "Deep crimson red",
+        "d": "Pure green"
+      },
+      "correctAnswer": "b",
+      "explanation": "Excited nitrogen molecules in air emit photons predominantly in the violet and ultraviolet spectrum, giving a violet-blue glow."
+    },
+    {
+      "question": "Which gas is chemically produced in the air around a conductor undergoing corona discharge?",
+      "answers": {
+        "a": "Carbon monoxide (CO)",
+        "b": "Methane (CH₄)",
+        "c": "Ozone (O₃)",
+        "d": "Argon (Ar)"
+      },
+      "correctAnswer": "c",
+      "explanation": "Ionization and dissociation of oxygen molecules lead to the formation of ozone (O₃), recognizable by its pungent smell."
+    },
+    {
+      "question": "In overhead transmission lines, how does the surface electric field gradient vary if the conductor radius is increased while keeping voltage and spacing fixed?",
+      "answers": {
+        "a": "It decreases, reducing the tendency for corona",
+        "b": "It increases, worsening corona",
+        "c": "It remains completely unchanged",
+        "d": "It becomes zero immediately"
+      },
+      "correctAnswer": "a",
+      "explanation": "Because E_max = V_ph / (r ln(D/r)), increasing conductor radius r reduces the surface electric field intensity."
+    }
+  ]
+}

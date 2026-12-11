@@ -1,0 +1,59 @@
+{
+  "questions": [
+    {
+      "question": "How does Visual Critical Voltage (V_v) compare to Disruptive Critical Voltage (V_d) for a given transmission conductor?",
+      "answers": {
+        "a": "V_v is always less than V_d",
+        "b": "V_v is equal to V_d",
+        "c": "V_v is greater than V_d",
+        "d": "V_v is independent of conductor radius"
+      },
+      "correctAnswer": "c",
+      "explanation": "Ionization must extend over a finite radial energy distance from the conductor surface before a visible luminous corona sheath forms, so V_v > V_d."
+    },
+    {
+      "question": "According to Peek's empirical formula, how does corona power loss (P) depend on the excess phase voltage (V_ph - V_d)?",
+      "answers": {
+        "a": "Linearly proportional to (V_ph - V_d)",
+        "b": "Proportional to (V_ph - V_d)²",
+        "c": "Inversely proportional to (V_ph - V_d)",
+        "d": "Proportional to √(V_ph - V_d)"
+      },
+      "correctAnswer": "b",
+      "explanation": "Peek's formula shows P ∝ (V_ph - V_d)², so corona loss rises rapidly once the voltage exceeds the disruptive critical voltage."
+    },
+    {
+      "question": "What happens to the disruptive critical voltage (V_d) and corona power loss during rainy or foggy weather compared to fair weather?",
+      "answers": {
+        "a": "V_d increases and corona loss decreases",
+        "b": "V_d decreases and corona loss increases significantly",
+        "c": "Both V_d and corona loss remain unchanged",
+        "d": "Corona completely stops during rain"
+      },
+      "correctAnswer": "b",
+      "explanation": "Water droplets on the conductor surface create sharp local field concentrations (lowering m₀ to ~0.72–0.80), which lowers V_d and increases corona power loss."
+    },
+    {
+      "question": "Why are bundled conductors (multiple sub-conductors per phase) used on EHV lines (e.g., 400 kV and 765 kV)?",
+      "answers": {
+        "a": "To decrease the effective radius and increase corona glow",
+        "b": "To increase the effective geometric mean radius (GMR), reduce surface electric field, and raise V_d",
+        "c": "To increase skin effect and inductive reactance",
+        "d": "To eliminate the need for tower insulators"
+      },
+      "correctAnswer": "b",
+      "explanation": "Bundling increases the effective radius of the phase conductor, lowering the surface electric field gradient and minimizing corona loss and radio interference."
+    },
+    {
+      "question": "If the air density factor (δ) decreases at high altitude (lower atmospheric pressure), what is the effect on corona onset?",
+      "answers": {
+        "a": "Disruptive critical voltage V_d decreases, making corona occur at a lower voltage",
+        "b": "Disruptive critical voltage V_d increases",
+        "c": "Air becomes a perfect insulator",
+        "d": "Frequency doubles automatically"
+      },
+      "correctAnswer": "a",
+      "explanation": "Since V_d is directly proportional to δ, lower air density at high altitudes reduces the breakdown strength of air and lowers V_d."
+    }
+  ]
+}
